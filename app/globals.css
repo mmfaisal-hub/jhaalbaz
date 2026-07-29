@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+
+@theme {
+  --color-chilli: #D92525;
+  --color-chilli-hover: #b81f1f;
+  --color-chilli-light: #FF4D4D;
+  --color-crimson: #A31621;
+  --color-crimson-dark: #210b0e;
+  --color-ember: #FF6B35;
+  
+  --color-charcoal-950: #0a0a0a;
+  --color-charcoal-900: #141414;
+  --color-charcoal-800: #1a1a1a;
+  
+  --color-warm-white: #fdfbf7;
+  --color-warm-gray: #f4f2ee;
+  
+  --font-heading: var(--font-anek-bangla), sans-serif;
+  --font-body: var(--font-hind-siliguri), sans-serif;
+}
+
+@layer base {
+  :root {
+    --bg-color: var(--color-warm-white);
+    --bg-secondary: var(--color-warm-gray);
+    --text-color: var(--color-charcoal-900);
+    --text-muted: #525252;
+    --accent-color: var(--color-chilli);
+    --border-color: rgba(26, 26, 26, 0.1);
+  }
+  
+  .dark {
+    --bg-color: var(--color-charcoal-950);
+    --bg-secondary: var(--color-charcoal-900);
+    --text-color: var(--color-warm-white);
+    --text-muted: #a3a3a3;
+    --accent-color: var(--color-chilli);
+    --border-color: rgba(253, 251, 247, 0.1);
+  }
+  
+  body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-body);
+    transition: background-color 0.3s ease, color 0.3s ease;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
+  }
+}
+
+/* Utilities for smooth image loading */
+.img-loading {
+  filter: blur(10px);
+  opacity: 0;
+  transition: filter 0.5s ease-in-out, opacity 0.5s ease-in-out;
+}
+.img-loaded {
+  filter: blur(0);
+  opacity: 1;
+}
